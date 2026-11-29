@@ -1,0 +1,78 @@
+{
+  "id": "beasts-pirates-officers",
+  "prompt": "Name one of the Beasts Pirates' All-Stars or Tobi Roppo.",
+  "status": "approved",
+  "notes": "Three All-Stars and six Tobi Roppo.",
+  "answers": [
+    {
+      "id": "king",
+      "text": "King",
+      "aliases": [
+        "King the Conflagration",
+        "Alber"
+      ],
+      "popularity": 28
+    },
+    {
+      "id": "queen",
+      "text": "Queen",
+      "aliases": [
+        "Queen the Plague"
+      ],
+      "popularity": 18
+    },
+    {
+      "id": "jack",
+      "text": "Jack",
+      "aliases": [
+        "Jack the Drought"
+      ],
+      "popularity": 14
+    },
+    {
+      "id": "ulti",
+      "text": "Ulti",
+      "aliases": [],
+      "popularity": 9
+    },
+    {
+      "id": "page-one",
+      "text": "Page One",
+      "aliases": [
+        "Pageone"
+      ],
+      "popularity": 6
+    },
+    {
+      "id": "sasaki",
+      "text": "Sasaki",
+      "aliases": [],
+      "popularity": 4
+    },
+    {
+      "id": "whos-who",
+      "text": "Who's-Who",
+      "aliases": [
+        "Whos Who",
+        "Who's Who"
+      ],
+      "popularity": 6
+    },
+    {
+      "id": "black-maria",
+      "text": "Black Maria",
+      "aliases": [],
+      "popularity": 6
+    },
+    {
+      "id": "x-drake",
+      "text": "X Drake",
+      "aliases": [
+        "Drake",
+        "X. Drake",
+        "Diez Drake"
+      ],
+      "popularity": 9
+    }
+  ]
+}

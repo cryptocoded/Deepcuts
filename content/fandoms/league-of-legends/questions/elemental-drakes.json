@@ -1,0 +1,83 @@
+{
+  "id": "elemental-drakes",
+  "prompt": "Name a type of dragon that has spawned on Summoner's Rift.",
+  "status": "approved",
+  "notes": "Elemental drakes plus Elder.",
+  "answers": [
+    {
+      "id": "infernal",
+      "text": "Infernal",
+      "aliases": [
+        "Infernal Drake",
+        "Infernal Dragon",
+        "Fire",
+        "Fire Drake",
+        "Fire Dragon"
+      ],
+      "popularity": 28
+    },
+    {
+      "id": "ocean",
+      "text": "Ocean",
+      "aliases": [
+        "Ocean Drake",
+        "Ocean Dragon",
+        "Water Drake",
+        "Water Dragon"
+      ],
+      "popularity": 14
+    },
+    {
+      "id": "cloud",
+      "text": "Cloud",
+      "aliases": [
+        "Cloud Drake",
+        "Cloud Dragon",
+        "Air Drake",
+        "Air Dragon",
+        "Wind Drake"
+      ],
+      "popularity": 12
+    },
+    {
+      "id": "mountain",
+      "text": "Mountain",
+      "aliases": [
+        "Mountain Drake",
+        "Mountain Dragon",
+        "Earth Drake",
+        "Earth Dragon"
+      ],
+      "popularity": 12
+    },
+    {
+      "id": "hextech",
+      "text": "Hextech",
+      "aliases": [
+        "Hextech Drake",
+        "Hextech Dragon",
+        "Hex Drake"
+      ],
+      "popularity": 8
+    },
+    {
+      "id": "chemtech",
+      "text": "Chemtech",
+      "aliases": [
+        "Chemtech Drake",
+        "Chemtech Dragon",
+        "Chem Drake"
+      ],
+      "popularity": 6
+    },
+    {
+      "id": "elder",
+      "text": "Elder",
+      "aliases": [
+        "Elder Dragon",
+        "Elder Drake"
+      ],
+      "popularity": 20
+    }
+  ]
+}

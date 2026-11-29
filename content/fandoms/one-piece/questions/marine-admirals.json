@@ -1,0 +1,64 @@
+{
+  "id": "marine-admirals",
+  "prompt": "Name a Marine who has held the rank of Admiral or Fleet Admiral.",
+  "status": "approved",
+  "notes": "Canon manga only.",
+  "answers": [
+    {
+      "id": "sakazuki",
+      "text": "Sakazuki",
+      "aliases": [
+        "Akainu"
+      ],
+      "popularity": 28
+    },
+    {
+      "id": "kuzan",
+      "text": "Kuzan",
+      "aliases": [
+        "Aokiji"
+      ],
+      "popularity": 24
+    },
+    {
+      "id": "borsalino",
+      "text": "Borsalino",
+      "aliases": [
+        "Kizaru"
+      ],
+      "popularity": 22
+    },
+    {
+      "id": "issho",
+      "text": "Issho",
+      "aliases": [
+        "Fujitora"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "aramaki",
+      "text": "Aramaki",
+      "aliases": [
+        "Ryokugyu",
+        "Green Bull",
+        "Greenbull"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "sengoku",
+      "text": "Sengoku",
+      "aliases": [
+        "Sengoku the Buddha"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "kong",
+      "text": "Kong",
+      "aliases": [],
+      "popularity": 1
+    }
+  ]
+}

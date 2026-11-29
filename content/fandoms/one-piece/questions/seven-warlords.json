@@ -1,0 +1,112 @@
+{
+  "id": "seven-warlords",
+  "prompt": "Name anyone who has held a seat among the Seven Warlords of the Sea.",
+  "status": "approved",
+  "notes": "All eleven canon holders before the system was abolished.",
+  "answers": [
+    {
+      "id": "dracule-mihawk",
+      "text": "Dracule Mihawk",
+      "aliases": [
+        "Mihawk",
+        "Hawk Eyes",
+        "Hawkeye Mihawk"
+      ],
+      "popularity": 25
+    },
+    {
+      "id": "crocodile",
+      "text": "Crocodile",
+      "aliases": [
+        "Sir Crocodile",
+        "Mr. 0"
+      ],
+      "popularity": 18
+    },
+    {
+      "id": "donquixote-doflamingo",
+      "text": "Donquixote Doflamingo",
+      "aliases": [
+        "Doflamingo",
+        "Doffy",
+        "Joker"
+      ],
+      "popularity": 20
+    },
+    {
+      "id": "bartholomew-kuma",
+      "text": "Bartholomew Kuma",
+      "aliases": [
+        "Kuma"
+      ],
+      "popularity": 7
+    },
+    {
+      "id": "gecko-moria",
+      "text": "Gecko Moria",
+      "aliases": [
+        "Moria",
+        "Gekko Moriah",
+        "Moriah"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "boa-hancock",
+      "text": "Boa Hancock",
+      "aliases": [
+        "Hancock"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "jinbe",
+      "text": "Jinbe",
+      "aliases": [
+        "Jimbei",
+        "Jinbei",
+        "Jimbe"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "marshall-d-teach",
+      "text": "Marshall D. Teach",
+      "aliases": [
+        "Blackbeard",
+        "Teach",
+        "Marshall D Teach"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "trafalgar-law",
+      "text": "Trafalgar Law",
+      "aliases": [
+        "Law",
+        "Trafalgar D. Water Law",
+        "Traffy"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "buggy",
+      "text": "Buggy",
+      "aliases": [
+        "Buggy the Clown",
+        "Buggy the Star Clown"
+      ],
+      "popularity": 2
+    },
+    {
+      "id": "edward-weevil",
+      "text": "Edward Weevil",
+      "aliases": [
+        "Weevil",
+        "Edward Weeble",
+        "Weeble"
+      ],
+      "popularity": 1
+    }
+  ]
+}

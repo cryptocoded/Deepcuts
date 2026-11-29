@@ -1,0 +1,75 @@
+{
+  "id": "void-champions",
+  "prompt": "Name a champion from the Void.",
+  "status": "approved",
+  "notes": "Champions whose listed region is the Void.",
+  "answers": [
+    {
+      "id": "chogath",
+      "text": "Cho'Gath",
+      "aliases": [
+        "Cho"
+      ],
+      "popularity": 16
+    },
+    {
+      "id": "kogmaw",
+      "text": "Kog'Maw",
+      "aliases": [
+        "Kog"
+      ],
+      "popularity": 9
+    },
+    {
+      "id": "khazix",
+      "text": "Kha'Zix",
+      "aliases": [
+        "Kha",
+        "K6"
+      ],
+      "popularity": 16
+    },
+    {
+      "id": "velkoz",
+      "text": "Vel'Koz",
+      "aliases": [
+        "Vel"
+      ],
+      "popularity": 12
+    },
+    {
+      "id": "reksai",
+      "text": "Rek'Sai",
+      "aliases": [],
+      "popularity": 8
+    },
+    {
+      "id": "belveth",
+      "text": "Bel'Veth",
+      "aliases": [],
+      "popularity": 9
+    },
+    {
+      "id": "kaisa",
+      "text": "Kai'Sa",
+      "aliases": [],
+      "popularity": 16
+    },
+    {
+      "id": "kassadin",
+      "text": "Kassadin",
+      "aliases": [
+        "Kass"
+      ],
+      "popularity": 6
+    },
+    {
+      "id": "malzahar",
+      "text": "Malzahar",
+      "aliases": [
+        "Malz"
+      ],
+      "popularity": 8
+    }
+  ]
+}

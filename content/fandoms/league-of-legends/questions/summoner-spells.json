@@ -1,0 +1,65 @@
+{
+  "id": "summoner-spells",
+  "prompt": "Name a summoner spell you can take on Summoner's Rift.",
+  "status": "approved",
+  "notes": "Standard Summoner's Rift spells.",
+  "answers": [
+    {
+      "id": "flash",
+      "text": "Flash",
+      "aliases": [],
+      "popularity": 50
+    },
+    {
+      "id": "ignite",
+      "text": "Ignite",
+      "aliases": [],
+      "popularity": 16
+    },
+    {
+      "id": "teleport",
+      "text": "Teleport",
+      "aliases": [
+        "TP",
+        "Unleashed Teleport"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "smite",
+      "text": "Smite",
+      "aliases": [],
+      "popularity": 8
+    },
+    {
+      "id": "heal",
+      "text": "Heal",
+      "aliases": [],
+      "popularity": 5
+    },
+    {
+      "id": "exhaust",
+      "text": "Exhaust",
+      "aliases": [],
+      "popularity": 4
+    },
+    {
+      "id": "barrier",
+      "text": "Barrier",
+      "aliases": [],
+      "popularity": 3
+    },
+    {
+      "id": "ghost",
+      "text": "Ghost",
+      "aliases": [],
+      "popularity": 3
+    },
+    {
+      "id": "cleanse",
+      "text": "Cleanse",
+      "aliases": [],
+      "popularity": 1
+    }
+  ]
+}

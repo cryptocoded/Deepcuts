@@ -1,0 +1,93 @@
+{
+  "id": "straw-hat-crew",
+  "prompt": "Name a member of the Straw Hat Pirates.",
+  "status": "approved",
+  "notes": "The ten crew members as of the Wano arc.",
+  "answers": [
+    {
+      "id": "monkey-d-luffy",
+      "text": "Monkey D. Luffy",
+      "aliases": [
+        "Luffy",
+        "Straw Hat Luffy",
+        "Straw Hat"
+      ],
+      "popularity": 45
+    },
+    {
+      "id": "roronoa-zoro",
+      "text": "Roronoa Zoro",
+      "aliases": [
+        "Zoro",
+        "Zolo"
+      ],
+      "popularity": 22
+    },
+    {
+      "id": "nami",
+      "text": "Nami",
+      "aliases": [],
+      "popularity": 8
+    },
+    {
+      "id": "usopp",
+      "text": "Usopp",
+      "aliases": [
+        "Sogeking",
+        "God Usopp"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "sanji",
+      "text": "Sanji",
+      "aliases": [
+        "Vinsmoke Sanji",
+        "Black Leg Sanji"
+      ],
+      "popularity": 8
+    },
+    {
+      "id": "tony-tony-chopper",
+      "text": "Tony Tony Chopper",
+      "aliases": [
+        "Chopper"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "nico-robin",
+      "text": "Nico Robin",
+      "aliases": [
+        "Robin"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "franky",
+      "text": "Franky",
+      "aliases": [
+        "Cutty Flam"
+      ],
+      "popularity": 2
+    },
+    {
+      "id": "brook",
+      "text": "Brook",
+      "aliases": [
+        "Soul King"
+      ],
+      "popularity": 1
+    },
+    {
+      "id": "jinbe",
+      "text": "Jinbe",
+      "aliases": [
+        "Jimbei",
+        "Jinbei",
+        "Jimbe"
+      ],
+      "popularity": 1
+    }
+  ]
+}

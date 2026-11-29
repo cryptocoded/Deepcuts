@@ -1,0 +1,105 @@
+{
+  "id": "yordles",
+  "prompt": "Name a yordle champion.",
+  "status": "approved",
+  "notes": "Per Riot's Universe species listing.",
+  "answers": [
+    {
+      "id": "teemo",
+      "text": "Teemo",
+      "aliases": [],
+      "popularity": 34
+    },
+    {
+      "id": "tristana",
+      "text": "Tristana",
+      "aliases": [
+        "Trist"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "lulu",
+      "text": "Lulu",
+      "aliases": [],
+      "popularity": 9
+    },
+    {
+      "id": "veigar",
+      "text": "Veigar",
+      "aliases": [],
+      "popularity": 9
+    },
+    {
+      "id": "heimerdinger",
+      "text": "Heimerdinger",
+      "aliases": [
+        "Heimer",
+        "Donger"
+      ],
+      "popularity": 7
+    },
+    {
+      "id": "poppy",
+      "text": "Poppy",
+      "aliases": [],
+      "popularity": 6
+    },
+    {
+      "id": "rumble",
+      "text": "Rumble",
+      "aliases": [],
+      "popularity": 3
+    },
+    {
+      "id": "ziggs",
+      "text": "Ziggs",
+      "aliases": [],
+      "popularity": 5
+    },
+    {
+      "id": "kennen",
+      "text": "Kennen",
+      "aliases": [],
+      "popularity": 4
+    },
+    {
+      "id": "corki",
+      "text": "Corki",
+      "aliases": [],
+      "popularity": 3
+    },
+    {
+      "id": "gnar",
+      "text": "Gnar",
+      "aliases": [
+        "Mega Gnar"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "kled",
+      "text": "Kled",
+      "aliases": [],
+      "popularity": 2
+    },
+    {
+      "id": "vex",
+      "text": "Vex",
+      "aliases": [],
+      "popularity": 2
+    },
+    {
+      "id": "amumu",
+      "text": "Amumu",
+      "aliases": [],
+      "popularity": 1
+    },
+    {
+      "id": "fizz",
+      "text": "Fizz",
+      "aliases": [],
+      "popularity": 1
+    }
+  ]
+}

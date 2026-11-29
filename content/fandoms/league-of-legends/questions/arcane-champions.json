@@ -1,0 +1,89 @@
+{
+  "id": "arcane-champions",
+  "prompt": "Name a playable champion who appears as a character in Arcane.",
+  "status": "approved",
+  "notes": "Named characters across both seasons.",
+  "answers": [
+    {
+      "id": "jinx",
+      "text": "Jinx",
+      "aliases": [
+        "Powder"
+      ],
+      "popularity": 30
+    },
+    {
+      "id": "vi",
+      "text": "Vi",
+      "aliases": [],
+      "popularity": 22
+    },
+    {
+      "id": "caitlyn",
+      "text": "Caitlyn",
+      "aliases": [
+        "Cait",
+        "Caitlyn Kiramman"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "jayce",
+      "text": "Jayce",
+      "aliases": [
+        "Jayce Talis"
+      ],
+      "popularity": 8
+    },
+    {
+      "id": "viktor",
+      "text": "Viktor",
+      "aliases": [],
+      "popularity": 9
+    },
+    {
+      "id": "ekko",
+      "text": "Ekko",
+      "aliases": [],
+      "popularity": 7
+    },
+    {
+      "id": "heimerdinger",
+      "text": "Heimerdinger",
+      "aliases": [
+        "Heimer"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "singed",
+      "text": "Singed",
+      "aliases": [],
+      "popularity": 3
+    },
+    {
+      "id": "warwick",
+      "text": "Warwick",
+      "aliases": [
+        "Vander"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "ambessa",
+      "text": "Ambessa",
+      "aliases": [
+        "Ambessa Medarda"
+      ],
+      "popularity": 1
+    },
+    {
+      "id": "mel",
+      "text": "Mel",
+      "aliases": [
+        "Mel Medarda"
+      ],
+      "popularity": 2
+    }
+  ]
+}

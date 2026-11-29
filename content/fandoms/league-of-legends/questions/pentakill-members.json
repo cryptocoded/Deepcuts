@@ -1,0 +1,52 @@
+{
+  "id": "pentakill-members",
+  "prompt": "Name a member of the band Pentakill.",
+  "status": "approved",
+  "notes": "Line-up through Lost Chapter.",
+  "answers": [
+    {
+      "id": "karthus",
+      "text": "Karthus",
+      "aliases": [],
+      "popularity": 26
+    },
+    {
+      "id": "mordekaiser",
+      "text": "Mordekaiser",
+      "aliases": [
+        "Morde"
+      ],
+      "popularity": 24
+    },
+    {
+      "id": "sona",
+      "text": "Sona",
+      "aliases": [],
+      "popularity": 16
+    },
+    {
+      "id": "olaf",
+      "text": "Olaf",
+      "aliases": [],
+      "popularity": 12
+    },
+    {
+      "id": "yorick",
+      "text": "Yorick",
+      "aliases": [],
+      "popularity": 9
+    },
+    {
+      "id": "kayle",
+      "text": "Kayle",
+      "aliases": [],
+      "popularity": 8
+    },
+    {
+      "id": "viego",
+      "text": "Viego",
+      "aliases": [],
+      "popularity": 5
+    }
+  ]
+}

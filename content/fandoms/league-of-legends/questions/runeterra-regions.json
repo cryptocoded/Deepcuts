@@ -1,0 +1,97 @@
+{
+  "id": "runeterra-regions",
+  "prompt": "Name a region of Runeterra.",
+  "status": "approved",
+  "notes": "The thirteen regions used on Riot's Universe site.",
+  "answers": [
+    {
+      "id": "demacia",
+      "text": "Demacia",
+      "aliases": [],
+      "popularity": 20
+    },
+    {
+      "id": "noxus",
+      "text": "Noxus",
+      "aliases": [],
+      "popularity": 18
+    },
+    {
+      "id": "ionia",
+      "text": "Ionia",
+      "aliases": [],
+      "popularity": 14
+    },
+    {
+      "id": "freljord",
+      "text": "Freljord",
+      "aliases": [
+        "The Freljord"
+      ],
+      "popularity": 9
+    },
+    {
+      "id": "piltover",
+      "text": "Piltover",
+      "aliases": [],
+      "popularity": 9
+    },
+    {
+      "id": "zaun",
+      "text": "Zaun",
+      "aliases": [],
+      "popularity": 8
+    },
+    {
+      "id": "bilgewater",
+      "text": "Bilgewater",
+      "aliases": [],
+      "popularity": 5
+    },
+    {
+      "id": "shadow-isles",
+      "text": "Shadow Isles",
+      "aliases": [
+        "The Shadow Isles",
+        "Blessed Isles"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "shurima",
+      "text": "Shurima",
+      "aliases": [],
+      "popularity": 5
+    },
+    {
+      "id": "targon",
+      "text": "Targon",
+      "aliases": [
+        "Mount Targon"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "ixtal",
+      "text": "Ixtal",
+      "aliases": [],
+      "popularity": 1
+    },
+    {
+      "id": "bandle-city",
+      "text": "Bandle City",
+      "aliases": [
+        "Bandle"
+      ],
+      "popularity": 2
+    },
+    {
+      "id": "the-void",
+      "text": "The Void",
+      "aliases": [
+        "Void"
+      ],
+      "popularity": 1
+    }
+  ]
+}

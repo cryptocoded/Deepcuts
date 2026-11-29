@@ -1,0 +1,87 @@
+{
+  "id": "red-scabbards",
+  "prompt": "Name one of the Nine Red Scabbards.",
+  "status": "approved",
+  "notes": "Oden's nine retainers, including Kanjuro.",
+  "answers": [
+    {
+      "id": "kinemon",
+      "text": "Kin'emon",
+      "aliases": [
+        "Kinemon",
+        "Foxfire Kin'emon"
+      ],
+      "popularity": 34
+    },
+    {
+      "id": "kurozumi-kanjuro",
+      "text": "Kurozumi Kanjuro",
+      "aliases": [
+        "Kanjuro"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "raizo",
+      "text": "Raizo",
+      "aliases": [
+        "Raizo of the Mist"
+      ],
+      "popularity": 8
+    },
+    {
+      "id": "kikunojo",
+      "text": "Kikunojo",
+      "aliases": [
+        "Kiku",
+        "O-Kiku",
+        "Okiku"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "denjiro",
+      "text": "Denjiro",
+      "aliases": [
+        "Kyoshiro"
+      ],
+      "popularity": 9
+    },
+    {
+      "id": "ashura-doji",
+      "text": "Ashura Doji",
+      "aliases": [
+        "Ashura",
+        "Shutenmaru"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "kawamatsu",
+      "text": "Kawamatsu",
+      "aliases": [
+        "Kawamatsu the Kappa"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "inuarashi",
+      "text": "Inuarashi",
+      "aliases": [
+        "Dogstorm",
+        "Duke Inuarashi",
+        "Duke Dogstorm"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "nekomamushi",
+      "text": "Nekomamushi",
+      "aliases": [
+        "Cat Viper",
+        "Master Nekomamushi"
+      ],
+      "popularity": 10
+    }
+  ]
+}

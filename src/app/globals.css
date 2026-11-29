@@ -1,0 +1,361 @@
+:root {
+  --bg: #14110f;
+  --surface: #1f1b18;
+  --surface-2: #2a2521;
+  --line: #3a332d;
+  --text: #f3ece4;
+  --muted: #a89c8f;
+  --accent: #e9b44c;
+  --radius: 14px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main,
+.site-header,
+.site-footer {
+  width: min(100% - 32px, 680px);
+  margin-inline: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Header and footer */
+.site-header {
+  padding: 20px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.brand-disc {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bg) 0 3px, var(--accent) 3px 9px, transparent 9px),
+    repeating-radial-gradient(circle, #050505 0 2px, #26211d 2px 3px);
+}
+.site-footer,
+.disclaimer {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.site-footer {
+  padding: 32px 0 40px;
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+}
+.disclaimer {
+  margin-top: 28px;
+}
+
+/* Hub */
+.hero {
+  padding: 28px 0 8px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+.hero p {
+  color: var(--muted);
+  max-width: 56ch;
+}
+.tier-legend {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.tier-legend li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--tier, var(--line));
+  color: var(--tier, var(--text));
+}
+.fandom-grid {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+}
+.fandom-card {
+  display: block;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.fandom-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.fandom-card p {
+  color: var(--muted);
+  margin: 6px 0 12px;
+}
+.fandom-meta {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+/* Game */
+.page-head {
+  padding: 12px 0 16px;
+}
+.page-head h1 {
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+}
+.page-head p {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.game {
+  display: grid;
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.question-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.question h2 {
+  font-size: 1.3rem;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+input:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button,
+.button {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #14110f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.error {
+  flex-basis: 100%;
+  color: #ff8f7a;
+  margin: 0;
+}
+
+/* Results */
+.tier-radio-hit { --tier: #9aa4ad; }
+.tier-single { --tier: #6fb1e0; }
+.tier-album-track { --tier: #7fd18a; }
+.tier-b-side { --tier: #c79bf2; }
+.tier-deep-cut { --tier: #f2c14e; }
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--tier, var(--line));
+}
+.verdict span:first-child {
+  font-weight: 700;
+}
+.verdict span:last-child {
+  color: var(--tier, var(--muted));
+}
+details {
+  margin-top: 12px;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.answers {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 4px;
+}
+.answers li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+.answers .bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--surface-2);
+}
+.answers .yours .bar {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.answers .yours {
+  font-weight: 700;
+}
+.answer-text,
+.answer-meta {
+  position: relative;
+}
+.answer-meta {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.summary {
+  text-align: center;
+  border-color: var(--accent);
+}
+.summary .actions {
+  justify-content: center;
+}
+.summary-score {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 4px 0;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.summary p {
+  color: var(--muted);
+  margin: 6px 0;
+}
+.gate h2 {
+  font-size: 1.3rem;
+}
+.gate p {
+  color: var(--muted);
+}
+
+/* Ads */
+.ad {
+  margin: 18px 0;
+  display: grid;
+  place-items: center;
+}
+.ad-placeholder {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Admin */
+.admin-question {
+  margin-bottom: 14px;
+}
+.admin-question table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 10px 0;
+}
+.admin-question td,
+.admin-question th {
+  text-align: left;
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

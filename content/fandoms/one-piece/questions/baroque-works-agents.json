@@ -1,0 +1,123 @@
+{
+  "id": "baroque-works-agents",
+  "prompt": "Name a Baroque Works Officer Agent (a Mr. number or his partner).",
+  "status": "approved",
+  "notes": "Mr. 0 through Mr. 5 pairs; Mr. 2 has no partner.",
+  "answers": [
+    {
+      "id": "crocodile",
+      "text": "Crocodile",
+      "aliases": [
+        "Mr. 0",
+        "Mr 0",
+        "Mr. Zero",
+        "Sir Crocodile"
+      ],
+      "popularity": 28
+    },
+    {
+      "id": "nico-robin",
+      "text": "Nico Robin",
+      "aliases": [
+        "Miss All Sunday",
+        "Robin",
+        "Ms. All Sunday"
+      ],
+      "popularity": 22
+    },
+    {
+      "id": "daz-bonez",
+      "text": "Daz Bonez",
+      "aliases": [
+        "Mr. 1",
+        "Mr 1",
+        "Daz Bones",
+        "Mr. One"
+      ],
+      "popularity": 8
+    },
+    {
+      "id": "miss-doublefinger",
+      "text": "Miss Doublefinger",
+      "aliases": [
+        "Paula",
+        "Zala",
+        "Ms. Doublefinger",
+        "Miss Double Finger"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "bentham",
+      "text": "Bentham",
+      "aliases": [
+        "Mr. 2",
+        "Mr 2",
+        "Bon Clay",
+        "Bon Kurei",
+        "Mr. 2 Bon Clay",
+        "Mr. Two"
+      ],
+      "popularity": 16
+    },
+    {
+      "id": "galdino",
+      "text": "Galdino",
+      "aliases": [
+        "Mr. 3",
+        "Mr 3",
+        "Mr. Three"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "miss-goldenweek",
+      "text": "Miss Goldenweek",
+      "aliases": [
+        "Marianne",
+        "Ms. Goldenweek",
+        "Miss Golden Week"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "mr-4",
+      "text": "Mr. 4",
+      "aliases": [
+        "Mr 4",
+        "Babe",
+        "Mr. Four"
+      ],
+      "popularity": 2
+    },
+    {
+      "id": "miss-merry-christmas",
+      "text": "Miss Merry Christmas",
+      "aliases": [
+        "Drophy",
+        "Ms. Merry Christmas",
+        "Miss Merrychristmas"
+      ],
+      "popularity": 2
+    },
+    {
+      "id": "mr-5",
+      "text": "Mr. 5",
+      "aliases": [
+        "Mr 5",
+        "Gem",
+        "Mr. Five"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "miss-valentine",
+      "text": "Miss Valentine",
+      "aliases": [
+        "Mikita",
+        "Ms. Valentine"
+      ],
+      "popularity": 3
+    }
+  ]
+}

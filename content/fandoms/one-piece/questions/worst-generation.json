@@ -1,0 +1,115 @@
+{
+  "id": "worst-generation",
+  "prompt": "Name a member of the Worst Generation.",
+  "status": "approved",
+  "notes": "The eleven Supernovas plus Blackbeard.",
+  "answers": [
+    {
+      "id": "monkey-d-luffy",
+      "text": "Monkey D. Luffy",
+      "aliases": [
+        "Luffy",
+        "Straw Hat Luffy"
+      ],
+      "popularity": 30
+    },
+    {
+      "id": "roronoa-zoro",
+      "text": "Roronoa Zoro",
+      "aliases": [
+        "Zoro",
+        "Zolo"
+      ],
+      "popularity": 12
+    },
+    {
+      "id": "trafalgar-law",
+      "text": "Trafalgar Law",
+      "aliases": [
+        "Law",
+        "Trafalgar D. Water Law"
+      ],
+      "popularity": 22
+    },
+    {
+      "id": "eustass-kid",
+      "text": "Eustass Kid",
+      "aliases": [
+        "Kid",
+        "Kidd",
+        "Eustass Kidd",
+        "Captain Kid"
+      ],
+      "popularity": 14
+    },
+    {
+      "id": "killer",
+      "text": "Killer",
+      "aliases": [
+        "Kamazo"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "basil-hawkins",
+      "text": "Basil Hawkins",
+      "aliases": [
+        "Hawkins"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "x-drake",
+      "text": "X Drake",
+      "aliases": [
+        "Drake",
+        "X. Drake",
+        "Diez Drake"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "scratchmen-apoo",
+      "text": "Scratchmen Apoo",
+      "aliases": [
+        "Apoo"
+      ],
+      "popularity": 2
+    },
+    {
+      "id": "capone-bege",
+      "text": "Capone Bege",
+      "aliases": [
+        "Bege",
+        "Capone Gang Bege"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "jewelry-bonney",
+      "text": "Jewelry Bonney",
+      "aliases": [
+        "Bonney"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "urouge",
+      "text": "Urouge",
+      "aliases": [
+        "Mad Monk Urouge"
+      ],
+      "popularity": 1
+    },
+    {
+      "id": "marshall-d-teach",
+      "text": "Marshall D. Teach",
+      "aliases": [
+        "Blackbeard",
+        "Teach",
+        "Marshall D Teach"
+      ],
+      "popularity": 2
+    }
+  ]
+}

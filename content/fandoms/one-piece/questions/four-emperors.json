@@ -1,0 +1,73 @@
+{
+  "id": "four-emperors",
+  "prompt": "Name a pirate who has been one of the Four Emperors.",
+  "status": "approved",
+  "notes": "Past and present Emperors.",
+  "answers": [
+    {
+      "id": "shanks",
+      "text": "Shanks",
+      "aliases": [
+        "Red-Haired Shanks",
+        "Red Hair Shanks",
+        "Red Hair"
+      ],
+      "popularity": 30
+    },
+    {
+      "id": "kaido",
+      "text": "Kaido",
+      "aliases": [
+        "Kaidou",
+        "Kaido of the Beasts"
+      ],
+      "popularity": 22
+    },
+    {
+      "id": "edward-newgate",
+      "text": "Edward Newgate",
+      "aliases": [
+        "Whitebeard",
+        "Newgate"
+      ],
+      "popularity": 20
+    },
+    {
+      "id": "charlotte-linlin",
+      "text": "Charlotte Linlin",
+      "aliases": [
+        "Big Mom",
+        "Linlin"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "marshall-d-teach",
+      "text": "Marshall D. Teach",
+      "aliases": [
+        "Blackbeard",
+        "Teach",
+        "Marshall D Teach"
+      ],
+      "popularity": 9
+    },
+    {
+      "id": "monkey-d-luffy",
+      "text": "Monkey D. Luffy",
+      "aliases": [
+        "Luffy",
+        "Straw Hat Luffy"
+      ],
+      "popularity": 7
+    },
+    {
+      "id": "buggy",
+      "text": "Buggy",
+      "aliases": [
+        "Buggy the Clown",
+        "Buggy the Star Clown"
+      ],
+      "popularity": 2
+    }
+  ]
+}

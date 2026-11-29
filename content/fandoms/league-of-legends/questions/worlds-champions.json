@@ -1,0 +1,97 @@
+{
+  "id": "worlds-champions",
+  "prompt": "Name an organization that won the League of Legends World Championship between 2011 and 2025.",
+  "status": "approved",
+  "notes": "T1 covers the SK Telecom T1 era; Samsung covers both the 2014 and 2017 rosters.",
+  "answers": [
+    {
+      "id": "t1",
+      "text": "T1",
+      "aliases": [
+        "SK Telecom T1",
+        "SKT",
+        "SKT T1",
+        "SK Telecom",
+        "SKT1"
+      ],
+      "popularity": 50
+    },
+    {
+      "id": "fnatic",
+      "text": "Fnatic",
+      "aliases": [
+        "FNC"
+      ],
+      "popularity": 8
+    },
+    {
+      "id": "taipei-assassins",
+      "text": "Taipei Assassins",
+      "aliases": [
+        "TPA"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "samsung-white",
+      "text": "Samsung White",
+      "aliases": [
+        "SSW"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "samsung-galaxy",
+      "text": "Samsung Galaxy",
+      "aliases": [
+        "SSG"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "invictus-gaming",
+      "text": "Invictus Gaming",
+      "aliases": [
+        "IG"
+      ],
+      "popularity": 7
+    },
+    {
+      "id": "funplus-phoenix",
+      "text": "FunPlus Phoenix",
+      "aliases": [
+        "FPX",
+        "FunPlus"
+      ],
+      "popularity": 6
+    },
+    {
+      "id": "damwon-gaming",
+      "text": "DAMWON Gaming",
+      "aliases": [
+        "DWG",
+        "Damwon",
+        "DWG KIA",
+        "Dplus KIA",
+        "DK"
+      ],
+      "popularity": 7
+    },
+    {
+      "id": "edward-gaming",
+      "text": "EDward Gaming",
+      "aliases": [
+        "EDG"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "drx",
+      "text": "DRX",
+      "aliases": [
+        "DragonX"
+      ],
+      "popularity": 6
+    }
+  ]
+}

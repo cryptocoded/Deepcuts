@@ -1,0 +1,9 @@
+{
+  "slug": "league-of-legends",
+  "name": "League of Legends",
+  "tagline": "Lore, esports and Summoner's Rift trivia for people who read the patch notes.",
+  "accent": "#c8aa6e",
+  "launchDate": "2026-12-01",
+  "questionsPerDay": 4,
+  "rightsHolder": "Riot Games"
+}
