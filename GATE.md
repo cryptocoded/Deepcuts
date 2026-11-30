@@ -9,15 +9,14 @@ Each entry: name, date built, how to try it in one line. After playing, add the 
 
 ## Open
 
-Seeded from the bootstrap commit on 2026-11-29. Will: tick any you have already played.
-
-- [ ] Daily game (built 2026-11-29): `npm run dev`, open http://localhost:3000, pick a fandom and play today's set through to the results screen.
-- [ ] Rarity scoring and tiers (built 2026-11-29): in a daily game, give one obvious and one obscure answer and compare points and tier (Radio Hit to Deep Cut).
-- [ ] Typo-tolerant answer matching (built 2026-11-29): in a daily game, enter answers with odd case, accents, a leading "the" and one typo.
-- [ ] Practice mode and gate (built 2026-11-29): open `/one-piece/practice`, play 3 questions, then go through the placeholder ad countdown to unlock more.
-- [ ] Admin review of drafts (built 2026-11-29): `npm run content:draft -- one-piece 3` (needs `ANTHROPIC_API_KEY`), then approve or reject at `/admin`.
-- [ ] Ad placements (built 2026-11-29): with `NEXT_PUBLIC_AD_PROVIDER=placeholder` in `.env.local`, check the labelled boxes on hub, game, results and practice.
+- [ ] Admin review of drafts (built 2026-11-29): `npm run content:draft -- one-piece 3` (needs `ANTHROPIC_API_KEY`), then approve or reject at `/admin`. Deferred by Will until ready to ship (no API key before then).
 
 ## Played
 
-<!-- - [x] Feature name (built YYYY-MM-DD, played YYYY-MM-DD): verdict in a few words -->
+Ticked on Will's instruction, 2026-11-29. Note: `docs/playtests/2026-11-29-will.md`.
+
+- [x] Daily game (built 2026-11-29, played 2026-11-29): fun; wants a timer, a retry on a miss and visualizations.
+- [x] Rarity scoring and tiers (built 2026-11-29, played 2026-11-29): works; music tier names don't land, per-fandom names planned.
+- [x] Typo-tolerant answer matching (built 2026-11-29, played 2026-11-29): works.
+- [x] Practice mode and gate (built 2026-11-29, played 2026-11-29): works.
+- [x] Ad placements (built 2026-11-29, played 2026-11-29): works.
