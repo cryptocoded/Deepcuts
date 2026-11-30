@@ -1,6 +1,6 @@
 # Plan: per-fandom tier names
 
-**Status:** planned, not started — 2026-11-29. Blocked on Will approving the names below.
+**Status:** planned, not started — 2026-11-29. Names approved by Will 2026-11-29; ready to implement in a fresh session.
 
 Source: playtest 2026-11-29 ("the album track references don't hit home").
 
@@ -38,7 +38,7 @@ Each fandom shows its own five rarity names (and emoji) in place of Radio Hit / 
 
 About 10 tool calls; no fan-out needed.
 
-## Proposed names (Will decides)
+## Names (approved by Will 2026-11-29; emoji are the implementer's choice)
 
 Most common answer first, rarest last.
 
