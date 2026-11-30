@@ -32,6 +32,13 @@ async function connect(): Promise<Db> {
 const holder = globalThis as unknown as { __deepcutsDb?: Promise<Db> };
 
 export function getDb(): Promise<Db> {
-  holder.__deepcutsDb ??= connect();
+  if (!holder.__deepcutsDb) {
+    const attempt = connect();
+    holder.__deepcutsDb = attempt;
+    // Don't cache a failed connection: the next request should try again.
+    attempt.catch(() => {
+      if (holder.__deepcutsDb === attempt) holder.__deepcutsDb = undefined;
+    });
+  }
   return holder.__deepcutsDb;
 }

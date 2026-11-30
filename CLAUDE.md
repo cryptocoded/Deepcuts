@@ -45,7 +45,8 @@ bash tools/verify.sh build      # npm run build
 
 ## Gotchas
 
-- None recorded yet. Add one (symptom, cause, fix) the first time something costs more than ten minutes.
+- Guesses fail with a 500 and the server log shows a Postgres connection error, though `.env.local` leaves `DATABASE_URL` empty → this machine has a user-level `DATABASE_URL` environment variable from another project, and Next never lets `.env.local` override a variable that is already set → start the dev server with it cleared (`.claude/launch.json` does this; in PowerShell, `$env:DATABASE_URL=''; npm run dev`).
+- Add one (symptom, cause, fix) the first time something costs more than ten minutes.
 
 ## Where things are
 

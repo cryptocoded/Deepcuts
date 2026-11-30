@@ -43,8 +43,9 @@ export function Game({ fandom, mode, number, questions, initialResults, resultsA
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ fandom: fandom.slug, questionId: question.id, guess, mode }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
+      // A server crash returns an empty or non-JSON body; don't surface a parse error.
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) throw new Error(data?.error ?? "Something went wrong. Try again.");
       setResults((prev) => new Map(prev).set(question.id, data as QuestionResult));
       setGuess("");
     } catch (err) {
