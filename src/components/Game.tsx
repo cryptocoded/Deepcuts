@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { MISS, type Tier } from "@/engine";
 import type { Mode, PublicQuestion, QuestionResult } from "@/lib/game";
+import { RarityMark } from "./RarityMark";
 
 const percent = (share: number) => (share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`);
 
 interface Props {
   fandom: { slug: string; name: string };
-  /** The fandom's five tiers, from `tiersFor`: names and emoji for the verdict and the share text. */
+  /** The fandom's five tiers, from `tiersFor`: names for the pulled card, emoji for the share text. */
   tiers: Tier[];
   mode: Mode;
   /** Daily puzzle number, used in the share text. */
@@ -134,7 +135,7 @@ export function Game({ fandom, tiers, mode, number, questions, initialResults, r
               {copied ? "Copied" : "Share result"}
             </button>
             <Link className="button secondary" href={`/${fandom.slug}/practice`}>
-              Keep digging in practice
+              Open more packs in practice
             </Link>
           </div>
           {resultsAd}
@@ -153,25 +154,25 @@ export function Game({ fandom, tiers, mode, number, questions, initialResults, r
 }
 
 function Result({ result, tiers }: { result: QuestionResult; tiers: Tier[] }) {
-  const t = tiers.find((x) => x.id === result.tier) ?? null;
+  const level = tiers.findIndex((x) => x.id === result.tier) + 1;
+  const t = level > 0 ? tiers[level - 1] : null;
   return (
     <div className="result">
       {t && result.share !== null ? (
-        <p className={`verdict tier tier-${t.id}`}>
-          <span>
-            {t.emoji} {result.answerText}
-          </span>
-          <span>
-            {t.label} · {percent(result.share)} of players · <strong>+{result.points}</strong>
-          </span>
-        </p>
+        <div className={`pull tier tier-${t.id} finish-${level}`}>
+          <p className="pull-rarity">
+            <RarityMark level={level} /> {t.label} <strong>+{result.points}</strong>
+          </p>
+          <p className="pull-name">{result.answerText}</p>
+          <p className="pull-rate">Pulled by {percent(result.share)} of players</p>
+        </div>
       ) : (
-        <p className="verdict miss">
-          <span>
-            {MISS.emoji} “{result.guess}”
-          </span>
-          <span>Not on the list · +0</span>
-        </p>
+        <div className="pull miss">
+          <p className="pull-rarity">
+            <RarityMark level={0} /> Not on the list <strong>+0</strong>
+          </p>
+          <p className="pull-name">“{result.guess}”</p>
+        </div>
       )}
       <details>
         <summary>See all {result.answers.length} answers</summary>

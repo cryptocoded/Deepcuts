@@ -27,4 +27,14 @@ Nothing collected. Searched one-piece.com (home, about and anime pages) on 2026-
 
 ## Fonts and icons
 
-None yet.
+Loaded with `next/font/google` (downloaded at build and self-hosted; no request to Google from the browser). All three are under the SIL Open Font License 1.1. Added 2026-12-03 for the style tile; the display face Will does not pick is removed.
+
+| Font | Use | Source |
+|---|---|---|
+| Big Shoulders (published until 2025 as Big Shoulders Display) | Display candidate | https://fonts.google.com/specimen/Big+Shoulders |
+| Fraunces | Display candidate | https://fonts.google.com/specimen/Fraunces |
+| Instrument Sans | Text | https://fonts.google.com/specimen/Instrument+Sans |
+
+## Style tile copy
+
+`public/style-tile/jinx-splash.jpg` is a byte-for-byte copy of `content/fandoms/league-of-legends/art/jinx-splash.jpg`, placed there by hand for the style tile only. Step 3 of the plan replaces it with the fandom `art` field; delete the copy then.

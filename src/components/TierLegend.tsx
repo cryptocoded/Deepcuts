@@ -1,14 +1,17 @@
 import type { Tier } from "@/engine";
+import { RarityMark } from "./RarityMark";
 
 /** Rarest tier first. */
 export function TierLegend({ tiers }: { tiers: Tier[] }) {
   return (
     <ul className="tier-legend">
-      {[...tiers].reverse().map((t) => (
-        <li key={t.id} className={`tier tier-${t.id}`}>
-          {t.emoji} {t.label}
-        </li>
-      ))}
+      {tiers
+        .map((t, i) => (
+          <li key={t.id} className={`tier tier-${t.id} finish-${i + 1}`}>
+            <RarityMark level={i + 1} /> {t.label}
+          </li>
+        ))
+        .reverse()}
     </ul>
   );
 }

@@ -7,7 +7,23 @@
   --muted: #a89c8f;
   --accent: #e9b44c;
   --radius: 14px;
+  /* Card shop: one card-stock tone for light surfaces, and the ink that sits on it. */
+  --stock: #e8dcc6;
+  --ink: #14110f;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Style tile: the display face is one of two candidates, flipped by data-face on <html>. */
+  --display: var(--font-shoulders), "Arial Narrow", sans-serif;
+  --display-weight: 800;
+  --display-scale: 1.14;
+  --display-tracking: 0.01em;
   color-scheme: dark;
+}
+html[data-face="fraunces"] {
+  --display: var(--font-fraunces), Georgia, serif;
+  --display-weight: 700;
+  --display-scale: 1;
+  --display-tracking: -0.02em;
 }
 
 * {
@@ -16,9 +32,9 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg) var(--grain);
   color: var(--text);
-  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.55 var(--font-text), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -35,8 +51,10 @@ a {
 
 h1,
 h2 {
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  line-height: 1.1;
+  letter-spacing: var(--display-tracking);
   margin: 0;
   text-wrap: balance;
 }
@@ -44,24 +62,79 @@ h2 {
 /* Header and footer */
 .site-header {
   padding: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: calc(1.3rem * var(--display-scale));
+  line-height: 1;
   color: var(--text);
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--display-tracking);
 }
-.brand-disc {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, var(--bg) 0 3px, var(--accent) 3px 9px, transparent 9px),
-    repeating-radial-gradient(circle, #050505 0 2px, #26211d 2px 3px);
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  color: var(--stock);
+}
+/* Style tile only: the typeface switch. */
+.face-switch {
+  display: flex;
+}
+.face-switch button {
+  padding: 4px 9px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.face-switch button + button {
+  border-left: 0;
+}
+.face-switch button[aria-pressed="true"] {
+  background: var(--stock);
+  color: var(--ink);
+}
+
+/* Card frame: a rounded card with one corner cut off, the house mark of the shop.
+   --frame is the border colour, --cut-bg whatever shows behind the card. */
+.card,
+.pull,
+.fandom-card {
+  position: relative;
+  border: 1px solid var(--frame, var(--line));
+  border-radius: var(--radius);
+}
+.card::after,
+.pull::after,
+.fandom-card::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--frame, var(--line)) calc(50% - 1px) calc(50% + 0.5px),
+    var(--cut-bg, var(--bg)) calc(50% + 0.5px)
+  );
+}
+.rarity-mark {
+  flex: none;
+  vertical-align: -2px;
 }
 .site-footer,
 .disclaimer {
@@ -82,7 +155,7 @@ h2 {
   padding: 28px 0 8px;
 }
 .hero h1 {
-  font-size: clamp(2rem, 7vw, 3rem);
+  font-size: calc(clamp(2rem, 7vw, 3rem) * var(--display-scale));
 }
 .hero p {
   color: var(--muted);
@@ -97,38 +170,79 @@ h2 {
   font-size: 0.85rem;
 }
 .tier-legend li {
-  padding: 4px 10px;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
   border: 1px solid var(--tier, var(--line));
   color: var(--tier, var(--text));
+  background-color: var(--surface);
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: calc(0.85rem * var(--display-scale));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .fandom-grid {
   display: grid;
   gap: 14px;
   margin: 24px 0;
 }
+@media (min-width: 600px) {
+  .fandom-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* A set on the shelf: card proportions, art on top, text on a darkened plate. */
 .fandom-card {
-  display: block;
-  padding: 22px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--accent);
+  --frame: color-mix(in srgb, var(--accent) 60%, var(--line));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 320px;
+  aspect-ratio: 5 / 7;
+  width: 100%;
+  overflow: hidden;
   color: var(--text);
   text-decoration: none;
+  /* No art: the card back pattern, tinted by the set's accent. */
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 26%, transparent) 0 2px, transparent 2px 16px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 26%, transparent) 0 2px, transparent 2px 16px),
+    radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--accent) 34%, var(--bg)), var(--bg) 78%);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.45);
   transition: transform 0.12s ease, border-color 0.12s ease;
 }
+@media (max-width: 599px) {
+  .fandom-card {
+    aspect-ratio: auto;
+  }
+}
+.fandom-card.has-art {
+  background: var(--art) 68% center / cover no-repeat var(--bg);
+}
 .fandom-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
+  transform: translateY(-3px) rotate(-0.4deg);
+  --frame: var(--accent);
+}
+.set-plate {
+  padding: 48px 18px 16px;
+  background: linear-gradient(to bottom, transparent, rgb(20 17 15 / 0.93) 44px);
+}
+.fandom-card h2 {
+  font-size: calc(1.7rem * var(--display-scale));
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
 }
 .fandom-card p {
-  color: var(--muted);
+  color: #d9cfc3;
   margin: 6px 0 12px;
+  font-size: 0.92rem;
 }
 .fandom-meta {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Game */
@@ -136,7 +250,7 @@ h2 {
   padding: 12px 0 16px;
 }
 .page-head h1 {
-  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  font-size: calc(clamp(1.7rem, 6vw, 2.3rem) * var(--display-scale));
 }
 .page-head p {
   color: var(--muted);
@@ -147,20 +261,27 @@ h2 {
   gap: 14px;
 }
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--surface) var(--grain);
   padding: 20px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
 }
+/* The pack label: a strip of card stock across the top of the question card. */
 .question-count {
-  color: var(--muted);
-  font-size: 0.8rem;
-  margin: 0 0 6px;
+  margin: -20px -20px 16px;
+  padding: 8px 34px 8px 20px;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: var(--stock) var(--grain-dark);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
+}
+.question-count a {
+  color: inherit;
 }
 .question h2 {
-  font-size: 1.3rem;
+  font-size: calc(1.45rem * var(--display-scale));
 }
 form {
   display: flex;
@@ -226,22 +347,88 @@ button:disabled {
 .tier-b-side { --tier: #c79bf2; }
 .tier-deep-cut { --tier: #f2c14e; }
 
-.verdict {
+/* The pull: the card you get for a locked-in answer. Its rarity is the border colour
+   and the finish laid over the surface, flat for the commonest up to foil for the rarest. */
+.pull {
+  --frame: var(--tier, var(--line));
+  --cut-bg: var(--surface);
+  margin-top: 18px;
+  padding: 14px 16px 16px;
+  background-color: var(--surface-2);
+  box-shadow: inset 0 0 0 3px var(--surface-2), inset 0 0 0 4px color-mix(in srgb, var(--tier, var(--line)) 45%, transparent);
+}
+.pull p {
+  margin: 0;
+}
+.pull-rarity {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin: 16px 0 0;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border-left: 4px solid var(--tier, var(--line));
-}
-.verdict span:first-child {
-  font-weight: 700;
-}
-.verdict span:last-child {
+  align-items: center;
+  gap: 8px;
+  padding-right: 18px;
   color: var(--tier, var(--muted));
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: calc(0.95rem * var(--display-scale));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.pull-rarity strong {
+  margin-left: auto;
+  font-size: calc(1.25rem * var(--display-scale));
+  font-variant-numeric: tabular-nums;
+}
+.pull-name {
+  margin-top: 10px !important;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: calc(1.75rem * var(--display-scale));
+  line-height: 1.1;
+  letter-spacing: var(--display-tracking);
+  overflow-wrap: anywhere;
+}
+.pull-rate {
+  margin-top: 4px !important;
+  color: #c2b6a8;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.pull.miss {
+  border-style: dashed;
+  box-shadow: none;
+}
+.pull.miss .pull-name {
+  color: var(--muted);
+}
+/* Finishes, 1 (commonest) to 5 (rarest). Also used on the legend chips. */
+.finish-2 {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--tier) 9%, transparent), transparent 70%);
+}
+.finish-3 {
+  background-image: linear-gradient(115deg, transparent 25%, color-mix(in srgb, var(--tier) 16%, transparent) 50%, transparent 75%);
+}
+.finish-4 {
+  background-image:
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--tier) 11%, transparent) 0 2px, transparent 2px 9px),
+    linear-gradient(115deg, transparent 20%, color-mix(in srgb, var(--tier) 16%, transparent) 50%, transparent 80%);
+}
+.finish-5 {
+  background-image:
+    linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.16) 50%, transparent 62%),
+    linear-gradient(
+      115deg,
+      rgb(255 120 120 / 0.12),
+      rgb(255 220 120 / 0.16) 25%,
+      rgb(140 255 190 / 0.11) 50%,
+      rgb(130 180 255 / 0.13) 75%,
+      rgb(230 140 255 / 0.12)
+    );
+}
+.pull.finish-5 {
+  border-width: 2px;
+  box-shadow:
+    inset 0 0 0 3px var(--surface-2),
+    inset 0 0 0 4px color-mix(in srgb, var(--tier) 60%, transparent),
+    0 0 22px color-mix(in srgb, var(--tier) 28%, transparent);
 }
 details {
   margin-top: 12px;
@@ -290,14 +477,15 @@ summary {
 }
 .summary {
   text-align: center;
-  border-color: var(--accent);
+  --frame: var(--accent);
 }
 .summary .actions {
   justify-content: center;
 }
 .summary-score {
-  font-size: 3.4rem;
-  font-weight: 800;
+  font-family: var(--display);
+  font-size: calc(3.6rem * var(--display-scale));
+  font-weight: var(--display-weight);
   line-height: 1;
   margin: 4px 0;
   color: var(--accent);
@@ -308,7 +496,7 @@ summary {
   margin: 6px 0;
 }
 .gate h2 {
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--display-scale));
 }
 .gate p {
   color: var(--muted);
