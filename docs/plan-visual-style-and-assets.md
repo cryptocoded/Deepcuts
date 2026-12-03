@@ -1,6 +1,6 @@
 # Plan: visual style and art assets
 
-**Status:** planned, not started — 2026-12-03. Revised the same day: Will allows official art, which lifts the old text-only rule. The open decisions below await Will. Nothing is built.
+**Status:** planned, not started — 2026-12-03. Revised the same day: Will allows official art (key art only, no series logos) and chose a card shop theme in place of the record shop. One decision is open (default tier names, below). Nothing is built.
 
 Source: Will, 2026-12-03 ("the bones are in a good position; what we need now is style").
 
@@ -32,15 +32,18 @@ What this says for Deep Cuts:
 5. **A first-visit explainer with a worked example** is standard (PokeDoku, Immaculate Grid). Ours is one paragraph on the hub.
 6. **Ads eat the layout** on the sites that run them. Slot sizes should be reserved in the design before they are switched on.
 
-## Direction: the record shop, with a sleeve per fandom
+## Direction: the card shop, with a set per fandom
 
-The site is a record shop; each fandom is a sleeve in the crate. The shop (hub, header, footer, share image) keeps the crate-digging language the copy already uses and is entirely our own. Inside a fandom the sleeve takes over: official key art as the cover, its accent and its tier names (see `plan-fandom-tier-names.md`). This answers the playtest note that music wording "doesn't hit home" in play, without throwing away the name.
+Chosen by Will, 2026-12-03, replacing the record shop first proposed. The site is a trading card shop. Each fandom is a set on the shelf, each question is a pack, and the answer you lock in is the card you pull: its rarity is the tier. The list of all answers is the set checklist, and "share of players" reads as the pull rate. The game already scores by rarity, so the theme explains the rules instead of decorating them.
 
-- **Colour:** keep the warm black base and cream text. Add one paper tone for light surfaces (sticker labels, the share image). Tier colours stay as they are and become "hype stickers": solid, slightly rotated labels, not outlined pills.
-- **Type:** one loud display face for the wordmark, scores and tier labels; one quiet text face; tabular numerals for percentages and points. All open-licence, loaded with `next/font` (self-hosted at build, no third-party request).
-- **Texture:** fine grain and vinyl grooves, made in CSS or inline SVG. No photographs.
-- **Fandom sleeves:** official key art, cropped square for the hub card and wide for the fandom page head, darkened enough that text over it keeps its contrast. A fandom with no art falls back to one plain pattern tinted by its accent. Our own wordmark and type stay original: we show a series' art, we do not imitate its logo or lettering as ours.
-- **Motion:** one reveal when an answer locks in (the sticker slaps on, the bar fills). Respect `prefers-reduced-motion`, as the stylesheet already does.
+- **Name:** Deep Cuts still fits (cutting deep into the deck). The vinyl disc logo and the music copy go: "in the crate", "Keep digging in practice" and the hero line. "Hit" needs care, because to card collectors a hit is the rare pull, the opposite of what the hero line means by it.
+- **Colour:** keep the warm black base and cream text; add one card-stock tone for light surfaces. Tier colours stay as they are.
+- **Rarity finish:** the tier shows in the card's finish as well as its colour: flat for the commonest, a foil sheen for the rarest (CSS gradients, no images).
+- **Type:** one loud display face for the wordmark, card titles, scores and tier labels; one quiet text face; tabular numerals for percentages and points. All open-licence, loaded with `next/font` (self-hosted at build, no third-party request).
+- **Card frame:** our own design for the frame, the card back and the rarity marks. It must not copy the frame, back or symbols of any real card game.
+- **Texture:** card stock, foil, the glass and felt of a shop counter, made in CSS or inline SVG. No photographs.
+- **Fandom sets:** official key art, cropped to card proportions for the hub and wide for the fandom page head, darkened where text sits over it. A fandom with no art falls back to one plain pattern tinted by its accent. Our wordmark and type stay original: we show a series' art, we do not imitate its lettering as ours.
+- **Motion:** one reveal when an answer locks in (the card flips, the foil catches). Respect `prefers-reduced-motion`, as the stylesheet already does.
 
 ## Asset list
 
@@ -48,18 +51,19 @@ The site is a record shop; each fandom is a sleeve in the crate. The shop (hub, 
 
 | # | Asset | Spec | Source | Needed for |
 |---|---|---|---|---|
-| 1 | Display typeface | Open Font License; candidates: Big Shoulders Display (gig poster) or Fraunces (liner notes) | Pulled via `next/font/google` | Everything |
+| 1 | Display typeface | Open Font License; candidates: Big Shoulders Display (bold, condensed, price-tag) or Fraunces (soft serif, card-title) | Pulled via `next/font/google` | Everything |
 | 2 | Text typeface | Open Font License; candidates: Instrument Sans or Inter | Pulled via `next/font/google` | Everything |
-| 3 | Wordmark and disc logo | SVG, works at 26 px and at 512 px, one-colour version | Made | Header, icons, share image |
+| 3 | Wordmark and cut-deck logo | SVG, works at 26 px and at 512 px, one-colour version | Made | Header, icons, share image |
 | 4 | Icon set for the site | `src/app/icon.svg`, `apple-icon.png` 180, 192 and 512 px (maskable) with `manifest.ts`, `favicon.ico` | Made from 3 | Browser tab, home screen |
 | 5 | Default share image | 1200×630, `src/app/opengraph-image.tsx` | Made in code with `next/og` | Link previews |
 | 6 | Per-fandom share image | 1200×630, `src/app/[fandom]/opengraph-image.tsx`, the fandom's cover art under our wordmark | Made in code from 10 | Link previews of fandom pages |
-| 7 | Tier stickers | Five rarity marks and one miss mark, SVG, coloured by the existing `--tier` variable. Emoji stay in the share text only | Made | Legend, verdict, answer list |
+| 7 | Rarity marks and finishes | Five rarity marks and one miss mark as SVG, plus a CSS finish per tier, coloured by the existing `--tier` variable. Emoji stay in the share text only | Made | Legend, verdict, answer list |
+| 7b | Card frame and card back | SVG or CSS, original design, works at 360 px wide | Made | Question card, verdict, hub, share images |
 | 8 | Interface icons | Share, copy, check, chevron, external link; later timer and retry | Pulled: Lucide (ISC licence) | Buttons |
-| 9 | Textures | Grain, vinyl grooves, sleeve edge wear | Made (CSS, inline SVG) | Backgrounds, cards |
-| 10 | Fandom cover art | Per fandom: one wide image (at least 1920 px) and one square crop (at least 800 px), WebP, under 250 KB each | Collected: official sources only (see below) | Hub cards, fandom page head, 6 |
+| 9 | Textures | Card stock, foil sheen, counter glass and felt | Made (CSS, inline SVG) | Backgrounds, cards |
+| 10 | Fandom cover art | Per fandom: one wide image (at least 1920 px) and one card-proportion crop (5:7, at least 750×1050), WebP, under 250 KB each | Collected: official sources only (see below) | Hub cards, fandom page head, 6 |
 | 10b | Fallback pattern | One pattern tinted by accent, for a fandom with no art | Made | Same places as 10 |
-| 11 | Spot illustrations | Three: empty crate (no fandoms or 404), finished-for-today, practice locked | Made, or commissioned (decision 3) | Empty and end states |
+| 11 | Spot illustrations | Three: empty display case (no fandoms or 404), sold out for today, sealed pack (practice locked) | Made, or commissioned (decision 3) | Empty and end states |
 | 12 | Social avatar and banner | 400×400 and 1500×500, from 3 and 9 | Made | Only when accounts exist; not before |
 
 Not needed: photographs, sound, video, a mascot. Not in this plan: an image per answer (champion or character portraits in the answer list). That is hundreds of files per fandom and a feature of its own.
@@ -78,21 +82,26 @@ Risk, stated once: official art is used without a licence, on a site with ads an
 
 Each step is its own session and gets its own `GATE.md` entry. Stop after any step Will does not like.
 
-1. **Style tile (stopping rule: one session, no more).** The hub and one answered question card, restyled twice: once with each display-face candidate. Uses assets 1, 2, 7 (rough), 9. No other asset is produced until Will has looked at both and picked one or rejected both.
+1. **Style tile (stopping rule: one session, no more).** The hub and one answered question card, restyled twice: once with each display-face candidate. Uses assets 1, 2, 7 and 7b (rough), 9, and rewrites the music copy. No other asset is produced until Will has looked at both and picked one or rejected both.
 2. **Brand kit.** Assets 3, 4, 5 and 8 in the chosen style. Add `docs/CREDITS.md` listing each pulled asset with its licence and source URL; every later pull adds a line.
-3. **Fandom sleeves.** The schema field, how art files are served, the fallback pattern (10b), per-fandom share image (6), and cover art collected for the two launch fandoms (10). Read Riot's current policy text before the League art goes in and note anything it requires (notice wording, limits on paid features) in `docs/CREDITS.md`. Best done after per-fandom tier names ships, since both touch the fandom page head.
-4. **Finish.** Final tier stickers (7), the reveal animation, spot illustrations (11).
+3. **Fandom sets.** The schema field, how art files are served, the fallback pattern (10b), per-fandom share image (6), and cover art collected for the two launch fandoms (10). Read Riot's current policy text before the League art goes in and note anything it requires (notice wording, limits on paid features) in `docs/CREDITS.md`. Best done after per-fandom tier names ships, since both touch the fandom page head.
+4. **Finish.** Final rarity marks and finishes (7), the reveal animation, spot illustrations (11).
 5. **Later, on demand.** Asset 12 when social accounts exist.
 
 Checks for every asset before it is committed: source URL and rights holder recorded in `docs/CREDITS.md` (licence too, for open-licence pulls); official origin, never fan art; text contrast at least 4.5:1 on its background; legible at 360 px wide.
 
-## Decisions for Will
+## Decisions
 
-1. **Direction.** Record shop with fandom sleeves, as above? The alternative is a neutral shell where each fandom restyles everything, which loses the Deep Cuts identity and needs more art per fandom.
+Decided by Will, 2026-12-03:
+
+- Card shop theme, with official key art as each fandom's set art. No series logos.
+- The shop's own pieces are made as SVG and CSS in the repo.
+- Order: per-fandom tier names is built first, then step 1 here.
+
+Open:
+
+1. **Default tier names.** The defaults are still music terms (Radio Hit, Single, Album Track, B-Side, Deep Cut), shown on the hub and by any fandom without its own names. Recommended: Common, Uncommon, Rare, Ultra Rare, Deep Cut. Tier ids in the engine do not change. This touches `plan-fandom-tier-names.md`, which keeps the music defaults, so it should be answered before that plan is built.
 2. **Display face.** Left to the style tile; say now if either candidate is already ruled out.
-3. **Illustration source.** Fandom covers are official art (decided 2026-12-03). For the shop's own pieces, recommended: made as SVG and CSS in the repo. Commissioning an illustrator for the three spot illustrations is the only place money would buy something code cannot.
-5. **Series logos.** Decided 2026-12-03: key art only, no series logos.
-4. **Order against the open plan.** Per-fandom tier names is approved and unbuilt. Recommended order: tier names, then step 1 here.
 
 ## Out of scope
 
@@ -102,5 +111,5 @@ Checks for every asset before it is committed: source URL and rights holder reco
 
 ## Done when
 
-- Will has answered decisions 1 and 4.
+- Will has answered open decision 1.
 - Step 1 has a `GATE.md` entry and Will has looked at it.
