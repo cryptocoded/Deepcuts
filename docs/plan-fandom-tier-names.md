@@ -1,16 +1,16 @@
 # Plan: per-fandom tier names
 
-**Status:** planned, not started — 2026-11-29. Names approved by Will 2026-11-29; ready to implement in a fresh session.
+**Status:** planned, not started — 2026-11-29. Names approved by Will 2026-11-29; ready to implement in a fresh session. Amended 2026-12-03: the default names change from music terms to card rarities (Will; see `plan-visual-style-and-assets.md`).
 
 Source: playtest 2026-11-29 ("the album track references don't hit home").
 
 ## Goal
 
-Each fandom shows its own five rarity names (and emoji) in place of Radio Hit / Single / Album Track / B-Side / Deep Cut. A fandom that defines none keeps the music names.
+Each fandom shows its own five rarity names (and emoji) in place of the defaults. The defaults themselves change from Radio Hit / Single / Album Track / B-Side / Deep Cut to Common / Uncommon / Rare / Ultra Rare / Deep Cut. A fandom that defines none shows the defaults.
 
 ## Design
 
-- Tier **ids and share thresholds do not change**. `src/engine/` is untouched: `TierId`, `TIERS`, `tierForShare`, scoring and the CSS colour classes (`.tier-radio-hit` and so on) stay as they are. Only the displayed label and emoji vary.
+- Tier **ids and share thresholds do not change**: `TierId`, `tierForShare`, scoring and the CSS colour classes (`.tier-radio-hit` and so on) stay as they are, so the ids keep their music names internally. Only the displayed label and emoji vary. The one engine edit is the default `label` and `emoji` of the first four entries of `TIERS` in `src/engine/scoring.ts` (coordinator), plus any test that asserts those labels.
 - `fandom.json` gains an optional `tiers` object keyed by tier id. If present, all five keys are required:
   ```json
   "tiers": {
@@ -22,12 +22,14 @@ Each fandom shows its own five rarity names (and emoji) in place of Radio Hit / 
   }
   ```
 - New `src/lib/tiers.ts`: `tiersFor(fandom)` returns the five engine tiers with the fandom's label and emoji merged over the defaults. Every display site calls this, never `TIERS` directly.
-- The hub (`/`) keeps the music legend, since it is the site's own brand. Each fandom page shows that fandom's legend.
+- The hub (`/`) shows the default legend, since it is the site's own brand. Each fandom page shows that fandom's legend.
 
 ## Files
 
 | File | Change |
 |---|---|
+| `src/engine/scoring.ts` | Default labels and emoji for the first four tiers. Ids and `minShare` unchanged. |
+| `README.md` | Lines 35 to 36 name the tiers; update to the new defaults. |
 | `src/content/schema.ts` | Add optional `tiers` to `fandomSchema` (label 1 to 20 chars, emoji required). Contract change: coordinator only. |
 | `src/lib/tiers.ts` | New. `tiersFor(fandom)`. |
 | `src/lib/tiers.test.ts` | New. Defaults when absent; overrides applied; ids, order and `minShare` unchanged. Assertions print expected versus actual. |
@@ -42,12 +44,12 @@ About 10 tool calls; no fan-out needed.
 
 Most common answer first, rarest last.
 
-| Tier id | Music (default) | League of Legends | One Piece |
+| Tier id | Default | League of Legends | One Piece |
 |---|---|---|---|
-| `radio-hit` | Radio Hit | Bronze | East Blue |
-| `single` | Single | Gold | Grand Line |
-| `album-track` | Album Track | Diamond | New World |
-| `b-side` | B-Side | Master | Emperor |
+| `radio-hit` | Common | Bronze | East Blue |
+| `single` | Uncommon | Gold | Grand Line |
+| `album-track` | Rare | Diamond | New World |
+| `b-side` | Ultra Rare | Master | Emperor |
 | `deep-cut` | Deep Cut | Challenger | Laugh Tale |
 
 Note: these borrow in-universe terms (Riot's ranked ladder, One Piece place names). The README's fan-content note applies: check each rights holder's policy before ads or paid features run against that fandom.
@@ -55,11 +57,11 @@ Note: these borrow in-universe terms (Riot's ranked ladder, One Piece place name
 ## Out of scope
 
 - Per-fandom tier colours or thresholds.
-- Renaming the hub legend or the site.
+- Renaming the site.
 - Retry on a miss, the timer and visualizations (separate plans).
 
 ## Done when
 
 - `bash tools/verify.sh` passes.
-- `/league-of-legends` and `/one-piece` show their own names in the legend, the verdict and the share text; a fandom with no `tiers` shows the music names.
+- `/league-of-legends` and `/one-piece` show their own names in the legend, the verdict and the share text; a fandom with no `tiers` shows the default names, and so does the hub.
 - `GATE.md` has an open entry for it.

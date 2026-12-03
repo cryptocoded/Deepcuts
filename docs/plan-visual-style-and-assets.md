@@ -1,6 +1,6 @@
 # Plan: visual style and art assets
 
-**Status:** planned, not started — 2026-12-03. Revised the same day: Will allows official art (key art only, no series logos) and chose a card shop theme in place of the record shop. One decision is open (default tier names, below). Nothing is built.
+**Status:** planned, not started — 2026-12-03. Revised the same day: Will allows official art (key art only, no series logos) and chose a card shop theme in place of the record shop. Default tier names become card rarities. Only the display face is open, and the style tile settles it. Nothing is built.
 
 Source: Will, 2026-12-03 ("the bones are in a good position; what we need now is style").
 
@@ -97,11 +97,11 @@ Decided by Will, 2026-12-03:
 - Card shop theme, with official key art as each fandom's set art. No series logos.
 - The shop's own pieces are made as SVG and CSS in the repo.
 - Order: per-fandom tier names is built first, then step 1 here.
+- Default tier names become Common, Uncommon, Rare, Ultra Rare, Deep Cut. Tier ids in the engine do not change. `plan-fandom-tier-names.md` is amended to carry this.
 
 Open:
 
-1. **Default tier names.** The defaults are still music terms (Radio Hit, Single, Album Track, B-Side, Deep Cut), shown on the hub and by any fandom without its own names. Recommended: Common, Uncommon, Rare, Ultra Rare, Deep Cut. Tier ids in the engine do not change. This touches `plan-fandom-tier-names.md`, which keeps the music defaults, so it should be answered before that plan is built.
-2. **Display face.** Left to the style tile; say now if either candidate is already ruled out.
+1. **Display face.** Left to the style tile; say now if either candidate is already ruled out.
 
 ## Out of scope
 
@@ -111,5 +111,4 @@ Open:
 
 ## Done when
 
-- Will has answered open decision 1.
 - Step 1 has a `GATE.md` entry and Will has looked at it.
