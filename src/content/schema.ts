@@ -25,6 +25,20 @@ export const questionSchema = z.object({
   sponsor: sponsorSchema.optional(),
 });
 
+const tierNameSchema = z.object({
+  label: z.string().min(1).max(20),
+  emoji: z.string().min(1),
+});
+
+/** Display names for the five rarity tiers, keyed by engine tier id. All five or none. */
+export const fandomTiersSchema = z.object({
+  "radio-hit": tierNameSchema,
+  single: tierNameSchema,
+  "album-track": tierNameSchema,
+  "b-side": tierNameSchema,
+  "deep-cut": tierNameSchema,
+});
+
 export const fandomSchema = z.object({
   slug,
   name: z.string().min(1),
@@ -37,6 +51,8 @@ export const fandomSchema = z.object({
   /** Rights holder named in the "not affiliated with" notice. */
   rightsHolder: z.string().min(1),
   sponsor: sponsorSchema.optional(),
+  /** The fandom's own tier names and emoji; the defaults show when absent. */
+  tiers: fandomTiersSchema.optional(),
 });
 
 export type Sponsor = z.infer<typeof sponsorSchema>;

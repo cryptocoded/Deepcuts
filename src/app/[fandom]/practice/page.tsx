@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { Game } from "@/components/Game";
+import { TierLegend } from "@/components/TierLegend";
 import { PracticeGate } from "@/components/PracticeGate";
 import { getPack } from "@/content/load";
 import { adProvider } from "@/lib/ads";
 import { getPracticeState } from "@/lib/game";
 import { currentPlayer } from "@/lib/player";
+import { tiersFor } from "@/lib/tiers";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,7 @@ export default async function PracticePage({ params }: Props) {
   const player = await currentPlayer();
   const state = await getPracticeState(pack, player);
   const { fandom } = pack;
+  const tiers = tiersFor(fandom);
 
   return (
     <>
@@ -33,12 +36,14 @@ export default async function PracticePage({ params }: Props) {
           <Link href={`/${fandom.slug}`}>Back to today&apos;s daily</Link> ·{" "}
           {state.remaining === "unlimited" ? "Unlimited (supporter)" : `${state.remaining} left today`}
         </p>
+        <TierLegend tiers={tiers} />
       </div>
 
       {state.question ? (
         <Game
           key={state.question.id}
           fandom={{ slug: fandom.slug, name: fandom.name }}
+          tiers={tiers}
           mode="practice"
           questions={[state.question]}
           initialResults={[]}

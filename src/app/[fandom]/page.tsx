@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { Game } from "@/components/Game";
+import { TierLegend } from "@/components/TierLegend";
 import { getPack } from "@/content/load";
 import { getDailyState } from "@/lib/game";
 import { currentPlayer } from "@/lib/player";
+import { tiersFor } from "@/lib/tiers";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +25,7 @@ export default async function DailyPage({ params }: Props) {
   const player = await currentPlayer();
   const state = await getDailyState(pack, player);
   const { fandom } = pack;
+  const tiers = tiersFor(fandom);
 
   return (
     <>
@@ -31,10 +34,12 @@ export default async function DailyPage({ params }: Props) {
         <p>
           Daily #{state.number} · <Link href={`/${fandom.slug}/practice`}>Practice mode</Link>
         </p>
+        <TierLegend tiers={tiers} />
       </div>
       <AdSlot placement="game-top" hidden={player?.isSupporter} />
       <Game
         fandom={{ slug: fandom.slug, name: fandom.name }}
+        tiers={tiers}
         mode="daily"
         number={state.number}
         questions={state.questions}

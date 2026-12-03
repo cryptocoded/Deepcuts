@@ -10,10 +10,10 @@ export const MIN_POINTS = 10;
 export const MAX_POINTS = 100;
 
 export const TIERS: Tier[] = [
-  { id: "radio-hit", label: "Radio Hit", emoji: "📻", minShare: 0.4 },
-  { id: "single", label: "Single", emoji: "💿", minShare: 0.2 },
-  { id: "album-track", label: "Album Track", emoji: "🎵", minShare: 0.08 },
-  { id: "b-side", label: "B-Side", emoji: "📼", minShare: 0.02 },
+  { id: "radio-hit", label: "Common", emoji: "⚪", minShare: 0.4 },
+  { id: "single", label: "Uncommon", emoji: "🔷", minShare: 0.2 },
+  { id: "album-track", label: "Rare", emoji: "⭐", minShare: 0.08 },
+  { id: "b-side", label: "Ultra Rare", emoji: "🌟", minShare: 0.02 },
   { id: "deep-cut", label: "Deep Cut", emoji: "💎", minShare: 0 },
 ];
 

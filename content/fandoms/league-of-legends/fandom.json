@@ -5,5 +5,12 @@
   "accent": "#c8aa6e",
   "launchDate": "2026-12-01",
   "questionsPerDay": 4,
-  "rightsHolder": "Riot Games"
+  "rightsHolder": "Riot Games",
+  "tiers": {
+    "radio-hit": { "label": "Bronze", "emoji": "🥉" },
+    "single": { "label": "Gold", "emoji": "🥇" },
+    "album-track": { "label": "Diamond", "emoji": "💠" },
+    "b-side": { "label": "Master", "emoji": "🔮" },
+    "deep-cut": { "label": "Challenger", "emoji": "👑" }
+  }
 }

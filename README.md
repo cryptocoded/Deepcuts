@@ -32,8 +32,9 @@ Postgres in production.
 - An answer's **share** is the fraction of correct daily players who gave it.
   Until real data accumulates, shares are seeded from each answer's editorial
   `popularity` estimate, weighted as 30 imaginary players.
-- Points are `100 × (1 − share)²`, floor 10. Tiers by share: Radio Hit (40%+),
-  Single (20%+), Album Track (8%+), B-Side (2%+), Deep Cut (under 2%).
+- Points are `100 × (1 − share)²`, floor 10. Tiers by share: Common (40%+),
+  Uncommon (20%+), Rare (8%+), Ultra Rare (2%+), Deep Cut (under 2%). A fandom
+  can show its own names for the five tiers (`tiers` in its `fandom.json`).
 - Each fandom's daily set is picked deterministically from the UTC date, and
   the whole pool is played before any question repeats.
 

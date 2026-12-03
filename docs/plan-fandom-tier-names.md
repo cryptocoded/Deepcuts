@@ -1,6 +1,6 @@
 # Plan: per-fandom tier names
 
-**Status:** planned, not started — 2026-11-29. Names approved by Will 2026-11-29; ready to implement in a fresh session. Amended 2026-12-03: the default names change from music terms to card rarities (Will; see `plan-visual-style-and-assets.md`).
+**Status:** built 2026-12-03, awaiting play by Will (open entry in `GATE.md`). Planned 2026-11-29. Names approved by Will 2026-11-29; Amended 2026-12-03: the default names change from music terms to card rarities (Will; see `plan-visual-style-and-assets.md`).
 
 Source: playtest 2026-11-29 ("the album track references don't hit home").
 

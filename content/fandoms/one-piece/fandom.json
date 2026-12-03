@@ -5,5 +5,12 @@
   "accent": "#e4572e",
   "launchDate": "2026-12-01",
   "questionsPerDay": 4,
-  "rightsHolder": "Eiichiro Oda, Shueisha or Toei Animation"
+  "rightsHolder": "Eiichiro Oda, Shueisha or Toei Animation",
+  "tiers": {
+    "radio-hit": { "label": "East Blue", "emoji": "🌊" },
+    "single": { "label": "Grand Line", "emoji": "🧭" },
+    "album-track": { "label": "New World", "emoji": "🌋" },
+    "b-side": { "label": "Emperor", "emoji": "👑" },
+    "deep-cut": { "label": "Laugh Tale", "emoji": "🏴‍☠️" }
+  }
 }

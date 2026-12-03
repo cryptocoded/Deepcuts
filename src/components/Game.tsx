@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { MISS, TIERS, type TierId } from "@/engine";
+import { MISS, type Tier } from "@/engine";
 import type { Mode, PublicQuestion, QuestionResult } from "@/lib/game";
 
-const tier = (id: TierId) => TIERS.find((t) => t.id === id)!;
 const percent = (share: number) => (share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`);
 
 interface Props {
   fandom: { slug: string; name: string };
+  /** The fandom's five tiers, from `tiersFor`: names and emoji for the verdict and the share text. */
+  tiers: Tier[];
   mode: Mode;
   /** Daily puzzle number, used in the share text. */
   number?: number;
@@ -20,7 +21,7 @@ interface Props {
   resultsAd?: ReactNode;
 }
 
-export function Game({ fandom, mode, number, questions, initialResults, resultsAd }: Props) {
+export function Game({ fandom, tiers, mode, number, questions, initialResults, resultsAd }: Props) {
   const router = useRouter();
   const [results, setResults] = useState(() => new Map(initialResults.map((r) => [r.questionId, r])));
   const [guess, setGuess] = useState("");
@@ -58,7 +59,7 @@ export function Game({ fandom, mode, number, questions, initialResults, resultsA
   async function share() {
     const marks = questions.map((q) => {
       const r = results.get(q.id);
-      return r?.tier ? tier(r.tier).emoji : MISS.emoji;
+      return tiers.find((t) => t.id === r?.tier)?.emoji ?? MISS.emoji;
     });
     const text = `Deep Cuts · ${fandom.name} #${number}\n${marks.join("")} ${total} pts\n${location.origin}/${fandom.slug}`;
     try {
@@ -96,7 +97,7 @@ export function Game({ fandom, mode, number, questions, initialResults, resultsA
             <h2>{q.prompt}</h2>
 
             {result ? (
-              <Result result={result} />
+              <Result result={result} tiers={tiers} />
             ) : (
               <form onSubmit={(e) => submit(e, q)}>
                 <input
@@ -151,8 +152,8 @@ export function Game({ fandom, mode, number, questions, initialResults, resultsA
   );
 }
 
-function Result({ result }: { result: QuestionResult }) {
-  const t = result.tier ? tier(result.tier) : null;
+function Result({ result, tiers }: { result: QuestionResult; tiers: Tier[] }) {
+  const t = tiers.find((x) => x.id === result.tier) ?? null;
   return (
     <div className="result">
       {t && result.share !== null ? (

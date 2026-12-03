@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AdSlot } from "@/components/AdSlot";
+import { TierLegend } from "@/components/TierLegend";
 import { getPacks } from "@/content/load";
-import { TIERS } from "@/engine";
 import { currentPlayer } from "@/lib/player";
+import { tiersFor } from "@/lib/tiers";
 
 export const dynamic = "force-dynamic";
 
@@ -19,13 +20,7 @@ export default async function Hub() {
           Every question has many right answers. The fewer fans who give yours, the more it scores. A handful of
           questions per fandom, new every day.
         </p>
-        <ul className="tier-legend">
-          {[...TIERS].reverse().map((t) => (
-            <li key={t.id} className={`tier tier-${t.id}`}>
-              {t.emoji} {t.label}
-            </li>
-          ))}
-        </ul>
+        <TierLegend tiers={tiersFor()} />
       </section>
 
       <section className="fandom-grid">
