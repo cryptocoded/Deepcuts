@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ADSENSE_CLIENT, adProvider } from "@/lib/ads";
 import { SITE_NAME } from "@/lib/config";
-import { FaceSwitch } from "@/components/FaceSwitch";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -30,7 +29,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </svg>
             {SITE_NAME}
           </Link>
-          <FaceSwitch />
         </header>
         <main>{children}</main>
         <footer className="site-footer">

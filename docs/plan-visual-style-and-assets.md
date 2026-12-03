@@ -1,6 +1,6 @@
 # Plan: visual style and art assets
 
-**Status:** step 1 (style tile) built 2026-12-03, awaiting Will's look (see `GATE.md`); steps 2 to 5 not started. Revised the same day: Will allows official art (key art only, no series logos) and chose a card shop theme in place of the record shop. Default tier names become card rarities. League of Legends art is collected (see `docs/CREDITS.md`); One Piece has none yet. Open: the display face (the style tile settles it) and the supporter tier against Riot's policy (see `docs/CREDITS.md`).
+**Status:** step 1 (style tile) built and looked at by Will 2026-12-03: Big Shoulders is the display face, direction approved ("on the right track"). Step 2 (brand kit) is next; steps 2 to 5 not started. Revised the same day: Will allows official art (key art only, no series logos) and chose a card shop theme in place of the record shop. Default tier names become card rarities. League of Legends art is collected (see `docs/CREDITS.md`); One Piece has none yet. Open: the supporter tier against Riot's policy (see `docs/CREDITS.md`).
 
 Source: Will, 2026-12-03 ("the bones are in a good position; what we need now is style").
 
@@ -97,11 +97,12 @@ Decided by Will, 2026-12-03:
 - Card shop theme, with official key art as each fandom's set art. No series logos.
 - The shop's own pieces are made as SVG and CSS in the repo.
 - Order: per-fandom tier names is built first, then step 1 here.
+- Display face: Big Shoulders, with Instrument Sans for text (picked from the style tile).
 - Default tier names become Common, Uncommon, Rare, Ultra Rare, Deep Cut. Tier ids in the engine do not change. `plan-fandom-tier-names.md` is amended to carry this.
 
 Open:
 
-1. **Display face.** Left to the style tile; say now if either candidate is already ruled out.
+None in this plan. The supporter tier against Riot's policy is tracked in `docs/CREDITS.md`.
 
 ## Out of scope
 

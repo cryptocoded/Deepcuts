@@ -12,18 +12,12 @@
   --ink: #14110f;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  /* Style tile: the display face is one of two candidates, flipped by data-face on <html>. */
+  /* Display face: Big Shoulders (Will, 2026-12-03). Condensed, so display sizes run a little larger. */
   --display: var(--font-shoulders), "Arial Narrow", sans-serif;
   --display-weight: 800;
   --display-scale: 1.14;
   --display-tracking: 0.01em;
   color-scheme: dark;
-}
-html[data-face="fraunces"] {
-  --display: var(--font-fraunces), Georgia, serif;
-  --display-weight: 700;
-  --display-scale: 1;
-  --display-tracking: -0.02em;
 }
 
 * {
@@ -85,27 +79,6 @@ h2 {
   height: 28px;
   color: var(--stock);
 }
-/* Style tile only: the typeface switch. */
-.face-switch {
-  display: flex;
-}
-.face-switch button {
-  padding: 4px 9px;
-  border-radius: 0;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-.face-switch button + button {
-  border-left: 0;
-}
-.face-switch button[aria-pressed="true"] {
-  background: var(--stock);
-  color: var(--ink);
-}
-
 /* Card frame: a rounded card with one corner cut off, the house mark of the shop.
    --frame is the border colour, --cut-bg whatever shows behind the card. */
 .card,

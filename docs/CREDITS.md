@@ -27,12 +27,11 @@ Nothing collected. Searched one-piece.com (home, about and anime pages) on 2026-
 
 ## Fonts and icons
 
-Loaded with `next/font/google` (downloaded at build and self-hosted; no request to Google from the browser). All three are under the SIL Open Font License 1.1. Added 2026-12-03 for the style tile; the display face Will does not pick is removed.
+Loaded with `next/font/google` (downloaded at build and self-hosted; no request to Google from the browser). All three are under the SIL Open Font License 1.1. Added 2026-12-03.
 
 | Font | Use | Source |
 |---|---|---|
-| Big Shoulders (published until 2025 as Big Shoulders Display) | Display candidate | https://fonts.google.com/specimen/Big+Shoulders |
-| Fraunces | Display candidate | https://fonts.google.com/specimen/Fraunces |
+| Big Shoulders (published until 2025 as Big Shoulders Display) | Display | https://fonts.google.com/specimen/Big+Shoulders |
 | Instrument Sans | Text | https://fonts.google.com/specimen/Instrument+Sans |
 
 ## Style tile copy
