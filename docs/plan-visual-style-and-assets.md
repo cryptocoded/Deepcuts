@@ -91,7 +91,7 @@ Checks for every asset before it is committed: source URL and rights holder reco
 1. **Direction.** Record shop with fandom sleeves, as above? The alternative is a neutral shell where each fandom restyles everything, which loses the Deep Cuts identity and needs more art per fandom.
 2. **Display face.** Left to the style tile; say now if either candidate is already ruled out.
 3. **Illustration source.** Fandom covers are official art (decided 2026-12-03). For the shop's own pieces, recommended: made as SVG and CSS in the repo. Commissioning an illustrator for the three spot illustrations is the only place money would buy something code cannot.
-5. **Series logos.** This plan assumes official art means key art, not series logos. Say if logos should appear too (for example on the hub card).
+5. **Series logos.** Decided 2026-12-03: key art only, no series logos.
 4. **Order against the open plan.** Per-fandom tier names is approved and unbuilt. Recommended order: tier names, then step 1 here.
 
 ## Out of scope
@@ -102,5 +102,5 @@ Checks for every asset before it is committed: source URL and rights holder reco
 
 ## Done when
 
-- Will has answered decisions 1, 4 and 5.
+- Will has answered decisions 1 and 4.
 - Step 1 has a `GATE.md` entry and Will has looked at it.

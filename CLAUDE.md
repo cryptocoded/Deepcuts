@@ -41,7 +41,7 @@ bash tools/verify.sh build      # npm run build
 - Keep `src/engine/` pure: no I/O, no database, no clock other than the date passed in.
 - Adding a fandom is data only (`content/fandoms/<slug>/`). If it seems to need a code change, stop and ask.
 - `schema.sql` is applied idempotently at startup; there are no migrations, so every statement in it must be safe to re-run.
-- Official art is allowed for fandom covers (Will, 2026-12-03). Use art of official origin only, never fan art, and record each file's source and rights holder in `docs/CREDITS.md`. Series logos are not yet decided: ask before adding one.
+- Official art is allowed for fandom covers (Will, 2026-12-03). Use art of official origin only, never fan art, and record each file's source and rights holder in `docs/CREDITS.md`. Key art only: no series logos.
 
 ## Gotchas
 
