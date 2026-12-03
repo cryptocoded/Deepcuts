@@ -1,6 +1,6 @@
 # Plan: visual style and art assets
 
-**Status:** planned, not started — 2026-12-03. Revised the same day: Will allows official art (key art only, no series logos) and chose a card shop theme in place of the record shop. Default tier names become card rarities. Only the display face is open, and the style tile settles it. Nothing is built.
+**Status:** planned, not started — 2026-12-03. Revised the same day: Will allows official art (key art only, no series logos) and chose a card shop theme in place of the record shop. Default tier names become card rarities. League of Legends art is collected (see `docs/CREDITS.md`); One Piece has none yet. Open: the display face (the style tile settles it) and the supporter tier against Riot's policy (see `docs/CREDITS.md`). Nothing is built.
 
 Source: Will, 2026-12-03 ("the bones are in a good position; what we need now is style").
 
