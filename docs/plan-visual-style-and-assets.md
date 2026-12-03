@@ -1,6 +1,6 @@
 # Plan: visual style and art assets
 
-**Status:** planned, not started — 2026-12-03. Direction and the open decisions below await Will. Nothing is built.
+**Status:** planned, not started — 2026-12-03. Revised the same day: Will allows official art, which lifts the old text-only rule. The open decisions below await Will. Nothing is built.
 
 Source: Will, 2026-12-03 ("the bones are in a good position; what we need now is style").
 
@@ -26,7 +26,7 @@ Not opened: NYT Games and Puzzmo (the browser needs Will's say-so for those site
 What this says for Deep Cuts:
 
 1. **A single distinctive typeface does most of the work.** Friz Quadrata, Press Start 2P and Anton each identify their site at a glance. We have none.
-2. **Our direct competitors lean on official art; we cannot** (repo rule: text-only, no official art or logos). An original look is both the differentiator and the legal position.
+2. **Our direct competitors lean on official art, and now so can we** (Will, 2026-12-03). What they lack is any identity of their own: take the art away and LoLdle and Onepiecedle are the same template. Official art inside an original shell is the gap.
 3. **Everyone is on cold slate or navy.** Our warm black and amber already stands apart. Keep it.
 4. **The brand travels through the share text and the link preview**, not the page. We have no link preview image at all.
 5. **A first-visit explainer with a worked example** is standard (PokeDoku, Immaculate Grid). Ours is one paragraph on the hub.
@@ -34,12 +34,12 @@ What this says for Deep Cuts:
 
 ## Direction: the record shop, with a sleeve per fandom
 
-The site is a record shop; each fandom is a sleeve in the crate. The shop (hub, header, footer, share image) keeps the crate-digging language the copy already uses. Inside a fandom the sleeve takes over: its accent, its tier names (see `plan-fandom-tier-names.md`) and its own abstract motif. This answers the playtest note that music wording "doesn't hit home" in play, without throwing away the name.
+The site is a record shop; each fandom is a sleeve in the crate. The shop (hub, header, footer, share image) keeps the crate-digging language the copy already uses and is entirely our own. Inside a fandom the sleeve takes over: official key art as the cover, its accent and its tier names (see `plan-fandom-tier-names.md`). This answers the playtest note that music wording "doesn't hit home" in play, without throwing away the name.
 
 - **Colour:** keep the warm black base and cream text. Add one paper tone for light surfaces (sticker labels, the share image). Tier colours stay as they are and become "hype stickers": solid, slightly rotated labels, not outlined pills.
 - **Type:** one loud display face for the wordmark, scores and tier labels; one quiet text face; tabular numerals for percentages and points. All open-licence, loaded with `next/font` (self-hosted at build, no third-party request).
 - **Texture:** fine grain and vinyl grooves, made in CSS or inline SVG. No photographs.
-- **Fandom sleeves:** abstract, original and free of characters, logos, lettering styles or emblems from the series. Example motifs: sea-chart contour lines and a compass rose for One Piece; an angular lattice with three diagonal lanes for League of Legends.
+- **Fandom sleeves:** official key art, cropped square for the hub card and wide for the fandom page head, darkened enough that text over it keeps its contrast. A fandom with no art falls back to one plain pattern tinted by its accent. Our own wordmark and type stay original: we show a series' art, we do not imitate its logo or lettering as ours.
 - **Motion:** one reveal when an answer locks in (the sticker slaps on, the bar fills). Respect `prefers-reduced-motion`, as the stylesheet already does.
 
 ## Asset list
@@ -53,17 +53,26 @@ The site is a record shop; each fandom is a sleeve in the crate. The shop (hub, 
 | 3 | Wordmark and disc logo | SVG, works at 26 px and at 512 px, one-colour version | Made | Header, icons, share image |
 | 4 | Icon set for the site | `src/app/icon.svg`, `apple-icon.png` 180, 192 and 512 px (maskable) with `manifest.ts`, `favicon.ico` | Made from 3 | Browser tab, home screen |
 | 5 | Default share image | 1200×630, `src/app/opengraph-image.tsx` | Made in code with `next/og` | Link previews |
-| 6 | Per-fandom share image | 1200×630, `src/app/[fandom]/opengraph-image.tsx`, drawn from the fandom's accent and motif | Made in code | Link previews of fandom pages |
+| 6 | Per-fandom share image | 1200×630, `src/app/[fandom]/opengraph-image.tsx`, the fandom's cover art under our wordmark | Made in code from 10 | Link previews of fandom pages |
 | 7 | Tier stickers | Five rarity marks and one miss mark, SVG, coloured by the existing `--tier` variable. Emoji stay in the share text only | Made | Legend, verdict, answer list |
 | 8 | Interface icons | Share, copy, check, chevron, external link; later timer and retry | Pulled: Lucide (ISC licence) | Buttons |
 | 9 | Textures | Grain, vinyl grooves, sleeve edge wear | Made (CSS, inline SVG) | Backgrounds, cards |
-| 10 | Fandom motifs | A small fixed set of pattern generators (about six), each tinted by accent | Made | Hub cards, fandom page head, 6 |
+| 10 | Fandom cover art | Per fandom: one wide image (at least 1920 px) and one square crop (at least 800 px), WebP, under 250 KB each | Collected: official sources only (see below) | Hub cards, fandom page head, 6 |
+| 10b | Fallback pattern | One pattern tinted by accent, for a fandom with no art | Made | Same places as 10 |
 | 11 | Spot illustrations | Three: empty crate (no fandoms or 404), finished-for-today, practice locked | Made, or commissioned (decision 3) | Empty and end states |
 | 12 | Social avatar and banner | 400×400 and 1500×500, from 3 and 9 | Made | Only when accounts exist; not before |
 
-Not needed: photographs, official art, sound, video, a mascot.
+Not needed: photographs, sound, video, a mascot. Not in this plan: an image per answer (champion or character portraits in the answer list). That is hundreds of files per fandom and a feature of its own.
 
-One contract point: adding a fandom must stay data only, so sleeves cannot be hand-drawn per fandom. `fandom.json` would gain an optional `motif` (one of the fixed set) and optional second colour. That is a schema change, so the coordinator makes it, and a fandom without the field gets a default.
+Where official art comes from:
+
+- **League of Legends:** Riot's Data Dragon, the static asset set Riot publishes for developers (champion splash and loading art). Riot's fan-project policy ("Legal Jibber Jabber") sets the terms.
+- **One Piece:** there is no developer asset set and no published fan-content licence that I know of. Art would come from official key visuals (the official site, press material). This is the riskier of the two.
+- Never from fan artists, wikis' fan uploads or image search results: only art whose official origin we can name.
+
+One contract point: adding a fandom must stay data only. `fandom.json` would gain an optional `art` object (file names for the wide and square images, plus a credit line), with the files in `content/fandoms/<slug>/art/`. Next only serves static files from `public/`, so the implementer picks between a copy step at build and a small image route. That is a schema change, so the coordinator makes it; a fandom without the field gets the fallback pattern.
+
+Risk, stated once: official art is used without a licence, on a site with ads and a supporter tier. Riot's policy allows some of that with conditions; Shueisha and Toei publish no such permission. Will has accepted this (2026-12-03). The practical guard is that art is data: removing a fandom's `art` field drops it to the fallback pattern with no code change, so a takedown request is a one-line fix.
 
 ## Collection plan
 
@@ -71,17 +80,18 @@ Each step is its own session and gets its own `GATE.md` entry. Stop after any st
 
 1. **Style tile (stopping rule: one session, no more).** The hub and one answered question card, restyled twice: once with each display-face candidate. Uses assets 1, 2, 7 (rough), 9. No other asset is produced until Will has looked at both and picked one or rejected both.
 2. **Brand kit.** Assets 3, 4, 5 and 8 in the chosen style. Add `docs/CREDITS.md` listing each pulled asset with its licence and source URL; every later pull adds a line.
-3. **Fandom sleeves.** The schema field, the motif set (10), per-fandom share image (6), and motifs chosen for the two launch fandoms. Best done after per-fandom tier names ships, since both touch the fandom page head.
+3. **Fandom sleeves.** The schema field, how art files are served, the fallback pattern (10b), per-fandom share image (6), and cover art collected for the two launch fandoms (10). Read Riot's current policy text before the League art goes in and note anything it requires (notice wording, limits on paid features) in `docs/CREDITS.md`. Best done after per-fandom tier names ships, since both touch the fandom page head.
 4. **Finish.** Final tier stickers (7), the reveal animation, spot illustrations (11).
 5. **Later, on demand.** Asset 12 when social accounts exist.
 
-Checks for every asset before it is committed: licence recorded; no series character, logo, emblem or imitation of a series' lettering; text contrast at least 4.5:1 on its background; legible at 360 px wide.
+Checks for every asset before it is committed: source URL and rights holder recorded in `docs/CREDITS.md` (licence too, for open-licence pulls); official origin, never fan art; text contrast at least 4.5:1 on its background; legible at 360 px wide.
 
 ## Decisions for Will
 
 1. **Direction.** Record shop with fandom sleeves, as above? The alternative is a neutral shell where each fandom restyles everything, which loses the Deep Cuts identity and needs more art per fandom.
 2. **Display face.** Left to the style tile; say now if either candidate is already ruled out.
-3. **Illustration source.** Recommended: everything made as SVG and CSS in the repo (no cost, no rights question, scales as data). Commissioning an illustrator for the three spot illustrations is the only place money would buy something code cannot. AI image generation is not recommended for fandom motifs: it drifts toward recognisable characters and styles.
+3. **Illustration source.** Fandom covers are official art (decided 2026-12-03). For the shop's own pieces, recommended: made as SVG and CSS in the repo. Commissioning an illustrator for the three spot illustrations is the only place money would buy something code cannot.
+5. **Series logos.** This plan assumes official art means key art, not series logos. Say if logos should appear too (for example on the hub card).
 4. **Order against the open plan.** Per-fandom tier names is approved and unbuilt. Recommended order: tier names, then step 1 here.
 
 ## Out of scope
@@ -92,5 +102,5 @@ Checks for every asset before it is committed: licence recorded; no series chara
 
 ## Done when
 
-- Will has answered decisions 1, 3 and 4.
+- Will has answered decisions 1, 4 and 5.
 - Step 1 has a `GATE.md` entry and Will has looked at it.

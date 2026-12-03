@@ -88,7 +88,7 @@ scripts/              content:check and content:draft
 
 ## Fan-content note
 
-This is an unofficial fan project. Packs are text-only trivia with no official
-art or logos, and every fandom page carries a "not affiliated" notice. Check
+This is an unofficial fan project. Questions are text; fandom covers may use
+official art (see `docs/plan-visual-style-and-assets.md`), and every fandom page carries a "not affiliated" notice. Check
 each rights holder's fan-content policy before running ads or paid features
 against that fandom.
