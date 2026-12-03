@@ -11,7 +11,6 @@ Each entry: name, date built, how to try it in one line. After playing, add the 
 
 - [ ] Admin review of drafts (built 2026-11-29): `npm run content:draft -- one-piece 3` (needs `ANTHROPIC_API_KEY`), then approve or reject at `/admin`. Deferred by Will until ready to ship (no API key before then).
 - [ ] Per-fandom tier names (built 2026-12-03): `npm run dev`, play `/league-of-legends` and `/one-piece` and check the legend, the verdict and the share text use that fandom's names; the hub shows Common to Deep Cut.
-- [ ] Style tile: card shop look (built 2026-12-03): `npm run dev`, open the hub, then lock in an answer on `/league-of-legends`. Will looked the same day: Big Shoulders chosen over Fraunces, "on the right track"; the Fraunces variant and the face switch are removed.
 
 ## Played
 
@@ -22,3 +21,7 @@ Ticked on Will's instruction, 2026-11-29. Note: `docs/playtests/2026-11-29-will.
 - [x] Typo-tolerant answer matching (built 2026-11-29, played 2026-11-29): works.
 - [x] Practice mode and gate (built 2026-11-29, played 2026-11-29): works.
 - [x] Ad placements (built 2026-11-29, played 2026-11-29): works.
+
+Ticked on Will's instruction, 2026-12-03.
+
+- [x] Style tile: card shop look (built 2026-12-03, played 2026-12-03): `npm run dev`, open the hub, then lock in an answer on `/league-of-legends`. Will looked the same day: Big Shoulders chosen over Fraunces, "on the right track"; the Fraunces variant and the face switch are removed.
